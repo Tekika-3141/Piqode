@@ -1,0 +1,45 @@
+name: 不具合の報告
+description: 動かない、読み取れない、表示がおかしいなど
+title: "[不具合] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 添付や貼り付けの前に、URL・画像・パスに個人情報がないか確認してください。
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたことと、期待していたこと
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      placeholder: "1. 画像を開く\n2. 「生成」を押す"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [Windows, Linux, macOS]
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Pythonのバージョン
+      placeholder: "python --version の結果"
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: 使い方
+      options: [GUI, CLI, インストール時]
+  - type: textarea
+    id: log
+    attributes:
+      label: エラーの全文
+      render: text

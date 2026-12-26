@@ -1,0 +1,9 @@
+qrcodegen==1.8.0
+numpy
+pillow
+opencv-python-headless==5.1.0.95
+zxing-cpp
+PySide6-Essentials
+pytest
+segno
+pi-heif
