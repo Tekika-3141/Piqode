@@ -23,7 +23,12 @@ Pythonを入れずに使うなら、こちらからどうぞ。
 
 展開したフォルダの `_internal` は一緒に置いておいてください。実行ファイル版はRAW画像に対応していません。
 
-- 署名していないので、WindowsやmacOSで警告が出ることがあります。macOSは「システム設定 → プライバシーとセキュリティ」から許可できます。
+- 署名していないので、WindowsやmacOSで警告が出ることがあります。
+- macOSで `library load disallowed by system policy` などと出て起動しないときは、ダウンロード元がこのリポジトリのReleaseであることを確かめたうえで、展開したフォルダの隔離属性を外してください。
+
+  ```sh
+  xattr -dr com.apple.quarantine ~/Downloads/Piqode
+  ```
 - Linux版はUbuntu 22.04以降が目安です。`xcb` のエラーが出たら `sudo apt install libxcb-cursor0` を試してください。
 - macOS版は実機で確認していません。ReleaseにないときはPython版を使ってください。
 
