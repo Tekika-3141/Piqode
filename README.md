@@ -103,6 +103,8 @@ python cli.py "https://example.com" --art-text "猫" -o neko.png
 ```
 
 ## 使い方(CLI)
+CLIはターミナルから使います。実行ファイル版は、展開したフォルダを右クリックして「ターミナルで開く」を選び、`.\piqode-cli.exe`(Linux / macOSは `./piqode-cli`)に続けて指定します。
+
 インストール後の実行環境で使います。
 
 ```sh

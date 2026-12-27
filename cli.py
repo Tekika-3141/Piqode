@@ -3,6 +3,21 @@ import argparse, sys
 from dataclasses import asdict, replace
 from qr_art import engine, spec
 
+def own_console():
+    """exeをダブルクリックした(終了すると画面が閉じる)かどうか"""
+    if sys.platform != "win32" or not getattr(sys, "frozen", False): return False
+    import ctypes
+    return ctypes.windll.kernel32.GetConsoleProcessList((ctypes.c_uint * 2)(), 2) == 1
+
+def usage():
+    print("Piqodeのコマンドライン版です。ターミナルから実行してください。")
+    print(r'例: .\piqode-cli.exe "https://example.com" --mode standard -o qr.png' if sys.platform == "win32"
+          else './piqode-cli "https://example.com" --mode standard -o qr.png')
+    print("画面で操作する場合は Piqode を起動してください。\n")
+    try: parse(["--help"])
+    except SystemExit: pass
+    if own_console(): input("\nEnterキーで閉じます...")
+
 def parse(argv=None):
     p = argparse.ArgumentParser(prog="cli.py", description="画像に近いQRコードを作成します")
     p.add_argument("text", nargs="?", help="文章・URL(- は標準入力)")
@@ -22,6 +37,9 @@ def parse(argv=None):
 def main(argv=None):
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"): stream.reconfigure(errors="replace")
+    if not (sys.argv[1:] if argv is None else argv):
+        usage()
+        return 2
     a = parse(argv)
     try:
         s = engine.load_project(a.project) if a.project else engine.Settings()

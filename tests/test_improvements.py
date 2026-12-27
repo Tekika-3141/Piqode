@@ -33,3 +33,8 @@ def test_cli(tmp_path, name):
 
 def test_cli_error(tmp_path):
     assert cli.main(["x", "-i", "none.png", "-o", str(tmp_path/"a.png")]) == 1
+
+def test_cli_without_arguments_shows_help(capsys):
+    assert cli.main([]) == 2
+    out = capsys.readouterr().out
+    assert "piqode-cli" in out and "--art-text" in out
