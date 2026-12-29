@@ -1,3 +1,5 @@
+<img src="assets/piqode.png" alt="" width="96">
+
 # Piqode(ピコード)
 
 *Python + picture + code* の造語です。Pythonで作る「絵のコード」という意味を込めています。

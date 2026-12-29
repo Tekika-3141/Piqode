@@ -2,7 +2,7 @@ import hashlib, sys, time
 from pathlib import Path
 from dataclasses import asdict, replace
 from PySide6.QtCore import Qt, QThread, Signal, QEvent, QTimer, QSettings
-from PySide6.QtGui import QPixmap, QImage, QColor, QFontDatabase, QKeySequence, QShortcut
+from PySide6.QtGui import QIcon, QPixmap, QImage, QColor, QFontDatabase, QKeySequence, QShortcut
 from PySide6.QtWidgets import *
 from PIL import Image, ImageOps
 from qr_art import engine, decoders, spec
@@ -153,6 +153,7 @@ class Window(QMainWindow):
         self.advanced.setChecked(self.store.value("advanced", False, type=bool)); self.show_advanced(self.advanced.isChecked())
         if self.store.value("geometry"): self.restoreGeometry(self.store.value("geometry"))
         if self.store.value("split"): split.restoreState(self.store.value("split"))
+        self.setWindowIcon(QIcon(str(Path(__file__).parent / "assets" / "piqode.ico")))
         self.setAcceptDrops(True); self.w["image"].setAcceptDrops(False); self.drag = None
         QShortcut(QKeySequence("Ctrl+Shift+V"), self, self.paste)
         for target in (self.preview.grid, self.preview.source):
